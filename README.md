@@ -5,9 +5,12 @@
 ![CapCut](https://img.shields.io/badge/CapCut-5.x%20%2F%206.x-000000)
 ![ElevenLabs](https://img.shields.io/badge/voice--over-ElevenLabs-000000?logo=elevenlabs&logoColor=white)
 
-A small desktop tool I wrote for my YouTube videos. The narration is an AI voice-over
-(ElevenLabs) with a subtitle file (SRT), one line per scene. Lining up every picture with its line
-in CapCut by hand was the slowest step of each episode. This tool does it in seconds.
+**The goal: an editor never has to time images or clips by hand to match the script.**
+
+My YouTube videos are narrated by an AI voice-over (ElevenLabs), one scene per sentence. Lining up
+every image and clip in CapCut with its line by hand was the slowest step of each episode. This
+workflow does it automatically: a Claude skill turns the voice-over's subtitles into timed scenes,
+and this tool places every clip on its scene in CapCut and adds the subtitles, in seconds.
 
 <p align="center">
   <img src="images/before-after.png" alt="Before: five clips at default 3-second lengths, out of step with the voice-over. After: each clip starts with its voice-over line and lasts until the next one, video clips sped up or slowed down to fit, with a subtitle on top of each." width="900">
