@@ -71,22 +71,24 @@ python -m pytest tests
 ```mermaid
 flowchart LR
     A["✍️ Script"] --> B["🎙️ ElevenLabs<br/>voice-over"]
-    B --> C["📝 CapCut auto-captions<br/>short fragments"]
-    C --> D["🤖 SRT formatter<br/>Claude skill: whole sentences,<br/>5–8 s each"]
-    D --> E["🖼️ One image or clip<br/>per sentence"]
+    B --> C["📝 SRT of the audio<br/>short fragments"]
+    C --> D["🤖 SRT formatter<br/>Claude skill: one scene<br/>per sentence, ≤ 10 s"]
+    D --> E["🎨 Produce each scene<br/>one image or clip"]
     D --> F["⚡ SRT → CapCut<br/>timing + subtitles"]
     E --> F
     F --> G["✅ Review & export"]
 ```
 
 1. **Voice-over:** ElevenLabs reads the script.
-2. **Captions:** CapCut's speech-to-text turns the audio into an SRT, but in fragments of a few
-   words that don't work as scenes.
-3. **SRT formatter:** [a Claude skill I wrote](skills/capcut-srt-formatter/SKILL.md) merges the fragments into complete, correctly punctuated
-   sentences of about 5–8 seconds (10 at most), fixes speech-to-text typos, and keeps the timing: each
-   sentence starts with its first fragment and ends with its last.
-4. **Scenes:** each sentence becomes one scene, with one image or clip made for it.
-5. **This tool** times every clip to its sentence and adds the sentences as subtitles.
+2. **SRT:** a subtitle file is made from the ElevenLabs audio. Its blocks are fragments of a few
+   words, too short and too broken up to plan scenes from.
+3. **Scenes:** [a Claude skill I wrote](skills/capcut-srt-formatter/SKILL.md) merges the fragments
+   into complete, correctly punctuated sentences of about 5–8 seconds (10 at most) and keeps their
+   timing: each starts with its first fragment and ends with its last. Each sentence is one scene,
+   with a known length.
+4. **Production:** because every scene has its text and duration, the image or clip for it can be
+   chosen and produced to fit.
+5. **This tool** times every clip to its scene in CapCut and adds the sentences as subtitles.
 
 What's left by hand is the creative part: checking each cut, transitions and music.
 
