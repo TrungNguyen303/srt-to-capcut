@@ -82,10 +82,16 @@ flowchart LR
 1. **Voice-over:** ElevenLabs reads the script.
 2. **Captions:** CapCut's speech-to-text turns the audio into an SRT, but in fragments of a few
    words that don't work as scenes.
-3. **SRT formatter:** a Claude skill I wrote merges the fragments into complete, correctly punctuated
+3. **SRT formatter:** [a Claude skill I wrote](skills/capcut-srt-formatter/SKILL.md) merges the fragments into complete, correctly punctuated
    sentences of about 5–8 seconds (10 at most), fixes speech-to-text typos, and keeps the timing: each
    sentence starts with its first fragment and ends with its last.
 4. **Scenes:** each sentence becomes one scene, with one image or clip made for it.
 5. **This tool** times every clip to its sentence and adds the sentences as subtitles.
 
 What's left by hand is the creative part: checking each cut, transitions and music.
+
+### Using the skill
+
+Copy the `skills/capcut-srt-formatter` folder into your Claude skills folder (for Claude Code:
+`~/.claude/skills/`), or upload it as a skill in Claude. Then give Claude the SRT exported from
+CapCut and ask it to merge the subtitles.
